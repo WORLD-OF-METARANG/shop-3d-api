@@ -5,7 +5,7 @@ info:
   description: |
     OpenAPI documentation for the 3D RGB Laravel backend. The API is versioned under `/api/v1`.
     Cookie-based Sanctum authentication is intended for the first-party SPA. Admin endpoints also
-    require a verified account with admin access. Asset proxy endpoints use HTTP Basic authentication.
+    require a verified account with admin access. Asset proxy endpoints use an OAuth access token in the Authorization header.
 servers:
   - url: /api/v1
     description: Current backend host
@@ -17,10 +17,10 @@ components:
       in: cookie
       name: laravel_session
       description: First-party Laravel Sanctum session cookie.
-    basicAuth:
+    assetBearerAuth:
       type: http
-      scheme: basic
-      description: One-time Basic authentication for asset proxy endpoints.
+      scheme: bearer
+      description: OAuth access token issued by the accounts service.
   parameters:
     id:
       in: path
@@ -1099,7 +1099,7 @@ paths:
     get:
       tags: [User Assets]
       summary: List asset categories
-      security: [{basicAuth: []}]
+      security: [{assetBearerAuth: []}]
       parameters:
         - in: query
           name: defaults
@@ -1119,7 +1119,7 @@ paths:
     get:
       tags: [User Assets]
       summary: List products in an asset category
-      security: [{basicAuth: []}]
+      security: [{assetBearerAuth: []}]
       parameters: [{in: path, name: category, required: true, schema: {type: integer}}]
       responses:
         '200':
@@ -1132,7 +1132,7 @@ paths:
     get:
       tags: [User Assets]
       summary: Get an asset product
-      security: [{basicAuth: []}]
+      security: [{assetBearerAuth: []}]
       parameters: [{in: path, name: product, required: true, schema: {type: integer}}]
       responses:
         '200':
@@ -1145,7 +1145,7 @@ paths:
     get:
       tags: [User Assets]
       summary: Search asset products
-      security: [{basicAuth: []}]
+      security: [{assetBearerAuth: []}]
       parameters:
         - in: query
           name: q
@@ -1168,7 +1168,7 @@ paths:
     get:
       tags: [User Assets]
       summary: List assets available as avatars
-      security: [{basicAuth: []}]
+      security: [{assetBearerAuth: []}]
       parameters:
         - in: query
           name: defaults
@@ -1186,7 +1186,7 @@ paths:
     get:
       tags: [User Assets]
       summary: Get an avatar asset
-      security: [{basicAuth: []}]
+      security: [{assetBearerAuth: []}]
       parameters: [{in: path, name: avatar, required: true, schema: {type: integer}}]
       responses:
         '200':
