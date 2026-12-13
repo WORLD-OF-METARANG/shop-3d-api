@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2fe7349e34d8de4a3befe6ace76165e2",
+    "content-hash": "3c56b1b016a69166d044fd7fc2329377",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -3615,65 +3615,6 @@
                 }
             ],
             "time": "2026-08-28T11:48:37+00:00"
-        },
-        {
-            "name": "pishran/zarinpal",
-            "version": "v4.3.7",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/pishran/Zarinpal.git",
-                "reference": "557417ca1ad6a8f0d4cb53c94ed81e20d0470329"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/pishran/Zarinpal/zipball/557417ca1ad6a8f0d4cb53c94ed81e20d0470329",
-                "reference": "557417ca1ad6a8f0d4cb53c94ed81e20d0470329",
-                "shasum": ""
-            },
-            "require": {
-                "laravel/framework": "^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
-                "php": "^7.2|^8.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Pishran\\Zarinpal\\ServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "files": [
-                    "src/helpers.php"
-                ],
-                "psr-4": {
-                    "Pishran\\Zarinpal\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Farid Aghili",
-                    "email": "farid@pishranit.ir",
-                    "homepage": "https://www.faridaghili.ir",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Zarinpal library for Laravel.",
-            "homepage": "https://github.com/pishran/zarinpal",
-            "keywords": [
-                "laravel",
-                "payment",
-                "zarinpal"
-            ],
-            "support": {
-                "issues": "https://github.com/pishran/Zarinpal/issues",
-                "source": "https://github.com/pishran/Zarinpal/tree/v4.3.7"
-            },
-            "time": "2026-05-01T16:44:24+00:00"
         },
         {
             "name": "predis/predis",
