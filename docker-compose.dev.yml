@@ -8,6 +8,11 @@
 #   docker compose up --watch --build
 
 services:
+  storage-init:
+    volumes:
+      - ${DATA_STORAGE_PATH:-./storage/app}:/data
+      - ${DATA_SITEMAP_PATH:-./public/sitemap}:/sitemap
+
   app:
     ports:
       - "${HOST_PORT:-8000}:80"
