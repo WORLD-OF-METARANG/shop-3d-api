@@ -96,9 +96,10 @@ COPY docker/nginx/default.conf /etc/nginx/http.d/default.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
-RUN sed -i 's/user nginx;/user www-data;/' /etc/nginx/nginx.conf \
+RUN sed -i '/^[[:space:]]*user[[:space:]]/d; /^[[:space:]]*pid[[:space:]]/d' /etc/nginx/nginx.conf \
+    && printf '\npid /run/nginx/nginx.pid;\n' >> /etc/nginx/nginx.conf \
     && mkdir -p /var/log/supervisor /run/nginx /var/lib/nginx/tmp \
-    && chown -R www-data:www-data /var/lib/nginx /var/log/nginx \
+    && chown -R www-data:www-data /var/lib/nginx /var/log/nginx /run/nginx /var/log/supervisor \
     && chmod +x /usr/local/bin/entrypoint.sh
 
 # Application source (ordered for layer reuse)
@@ -148,4 +149,5 @@ EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
     CMD curl -fsS http://127.0.0.1/up || exit 1
 
+USER www-data
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

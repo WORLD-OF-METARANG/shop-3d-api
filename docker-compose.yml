@@ -1,4 +1,21 @@
 services:
+  storage-init:
+    image: busybox:1.37
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p /data/public /data/upload /data/download
+        # Match www-data (UID/GID 82) in the Alpine PHP image.
+        chown 82:82 /data /data/public /data/upload /data/download /sitemap
+        chmod u+rwx /data /data/public /data/upload /data/download /sitemap
+    volumes:
+      - ${DATA_STORAGE_PATH:-/opt/3dmeta/storage/app}:/data
+      - ${DATA_SITEMAP_PATH:-/opt/3dmeta/sitemap}:/sitemap
+
   app:
     build:
       context: .
@@ -11,6 +28,8 @@ services:
     restart: unless-stopped
     expose:
       - "80"
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "80"
     environment:
       APP_NAME: "3D RGB"
       APP_ENV: production
@@ -45,6 +64,8 @@ services:
       OAUTH_CLIENT_ID: "${OAUTH_CLIENT_ID:-}"
       OAUTH_CLIENT_SECRET: "${OAUTH_CLIENT_SECRET:-}"
     depends_on:
+      storage-init:
+        condition: service_completed_successfully
       mysql:
         condition: service_healthy
       redis:

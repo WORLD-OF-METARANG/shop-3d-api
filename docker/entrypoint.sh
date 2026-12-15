@@ -21,16 +21,6 @@ mkdir -p \
   storage/app/download \
   public/sitemap
 
-# Own only ephemeral paths recursively — avoid chown -R on large upload trees
-chown -R www-data:www-data storage/framework storage/logs bootstrap/cache || true
-chmod -R ug+rwx storage/framework storage/logs bootstrap/cache || true
-
-# Fix mount-point ownership (top-level only) so www-data can write
-chown www-data:www-data storage/app public/sitemap \
-  storage/app/public storage/app/upload storage/app/download 2>/dev/null || true
-chmod ug+rwx storage/app public/sitemap \
-  storage/app/public storage/app/upload storage/app/download 2>/dev/null || true
-
 # Generate APP_KEY when missing (safe for first boot)
 if [ -z "${APP_KEY:-}" ]; then
   echo "[entrypoint] APP_KEY is empty; generating..."
@@ -84,15 +74,10 @@ else
   rm -f bootstrap/cache/config.php bootstrap/cache/routes-*.php bootstrap/cache/events.php || true
 fi
 
-# Artisan above often runs as root — ensure PHP-FPM (www-data) can refresh manifests.
-chown -R www-data:www-data bootstrap/cache storage/framework storage/logs || true
-chmod -R ug+rwx bootstrap/cache storage/framework storage/logs || true
-
 # Optional migrate on boot (Dokploy / compose)
 if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
   echo "[entrypoint] Running migrations..."
   php artisan migrate --force --no-interaction || true
-  chown -R www-data:www-data bootstrap/cache storage/framework storage/logs || true
 fi
 
 # Storage symlink for public disk
