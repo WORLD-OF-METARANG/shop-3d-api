@@ -1,4 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | f92900821b98 -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / shop-3d-api" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/shop-3d-api" />
@@ -10,6 +11,7 @@
 ![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/shop-3d-api/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/shop-3d-api/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/shop-3d-api/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/shop-3d-api/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/shop-3d-api/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/shop-3d-api/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/shop-3d-api/blob/main/docs/i18n/README.ja.md)
+
 > **Architectural Role (`backend-distributed` · `REPO-022`):** Official Laravel 13.46 / PHP 8.4-FPM 3D Digital Asset Marketplace Backend (`model3d.ir` / 3D RGB) powering catalog discovery, chunked 3D file uploads (`.glb`, `.gltf`, `.fbx`, `.bin`), Parsian IPG SOAP checkout, citizen order/ticket portals, and 3D world asset bridges across **69 OpenAPI 3.1.0 paths / 91 operations** for `shop-3d-web` and `world-3d-client`.
 <!-- METARANG-7LANG-HEADER-END -->
 
